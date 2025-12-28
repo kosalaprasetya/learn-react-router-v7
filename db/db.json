@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "id": "f9dbc313-8026-48xf-b5d6-8eaad02aa97b",
+      "title": "Laptop Gaming Legion",
+      "stock": 335,
+      "description": "Legion gaming laptop",
+      "price": 213
+    },
+    {
+      "id": "f9dec313-8026-48ef-b5d6-8eaad02aa97b",
+      "title": "Wireless Mouse",
+      "stock": 53,
+      "description": "good quality wireless mouse",
+      "price": 89
+    },
+    {
+      "id": "a5ea3a6a-35b9-457a-aebf-806e7a8ce3da",
+      "title": "Item baru",
+      "stock": 34,
+      "description": "coba tambah item baru",
+      "price": 339
+    },
+    {
+      "id": "b9f3c803-eb67-465e-8f7a-ef66e13672d1",
+      "title": "item baru 2",
+      "stock": 3242,
+      "description": "flsdmdsklf",
+      "price": 43
+    },
+    {
+      "id": "55ba35f5-ab94-4c69-b122-8d90b59f312c",
+      "title": "item baru 3",
+      "stock": 34,
+      "description": "sdfdsf",
+      "price": 343
+    },
+    {
+      "id": "29126ca4-d10b-497b-bc71-395a41340e3c",
+      "title": "item baru 4",
+      "stock": 425,
+      "description": "sdlsdkjgkldsjg",
+      "price": 34
+    },
+    {
+      "id": "20e7f706-7646-4467-9fce-8eeb63d5dd60",
+      "title": "item baru 5",
+      "stock": 34,
+      "description": "sdjf;sdjfdso;jf",
+      "price": 343
+    },
+    {
+      "id": "6143f9b6-f42f-47e2-a460-e20036cea619",
+      "title": "item dihapus",
+      "stock": 23,
+      "description": "dafsdf",
+      "price": 23
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "admin"
+    },
+    {
+      "id": "f3c2",
+      "username": "admin2",
+      "password": "admin"
+    }
+  ]
+}

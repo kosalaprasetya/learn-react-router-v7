@@ -1,87 +1,73 @@
-# Welcome to React Router!
+# React Router v7 Learning App
 
-A modern, production-ready template for building full-stack React applications using React Router.
+A small, focused project to learn React Router v7 with SSR, route modules, loaders/actions, and simple auth + CRUD using a mock JSON API. Kept intentionally simple.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Tech Stack
 
-## Features
+- React 19 + TypeScript
+- React Router v7 (SSR enabled)
+- Vite 7 with @react-router/dev/vite
+- Tailwind CSS v4 (via plugin)
+- Mock API: json-server reading from db/db.json
+- Docker (Node 20 Alpine) for build/run
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+## Core Features
 
-## Getting Started
+- SSR app shell with Layout, ErrorBoundary, and Meta/Links/Scripts in app/root.tsx.
+- Declarative route modules in app/routes.ts using layout, index, route, and prefix.
+- Auth-protected dashboard via app/layouts/AuthLayout.tsx loader and cookie sessions.
+- Auth pages: Login/Register with loader/action and useFetcher().
+- Items CRUD: list, detail, add, update, delete via REST to http://localhost:3000.
+- Basic AuthContext (for exploration) and styled UI with Tailwind.
 
-### Installation
+## Get Started
 
-Install the dependencies:
+Prereqs: Node 18+ (recommended: Node 20). Optional: Bun for the mock API script, or use npx.
+
+1. Install deps
 
 ```bash
-npm install
+npm i
 ```
 
-### Development
+2. Start the mock API (choose one)
 
-Start the development server with HMR:
+```bash
+# If you have Bun installed
+npm run server
+
+# Or with npx (no Bun needed)
+npx json-server db/db.json --port 3000
+```
+
+3. Run the app in dev
 
 ```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+Dev server: http://127.0.0.1:5173
 
-## Building for Production
-
-Create a production build:
+## Build & Serve
 
 ```bash
 npm run build
+npm run start
 ```
 
-## Deployment
+This serves the built SSR app with @react-router/serve.
 
-### Docker Deployment
-
-To build and run using Docker:
+## Docker (optional)
 
 ```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+docker build -t rr7-learn .
+docker run -p 3000:3000 -p 5173:5173 rr7-learn
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+Note: The container runs the SSR server (npm run start). If you also need the mock API, run json-server outside the container or add it to the image.
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+## Notes
 
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+- Routes are defined in app/routes.ts; SSR is enabled in react-router.config.ts (ssr: true).
+- Mock data lives in db/db.json. Update it freely while testing.
+- This is a learning project — structure and code are intentionally straightforward.
